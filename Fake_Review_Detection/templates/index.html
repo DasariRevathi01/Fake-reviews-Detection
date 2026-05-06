@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Review Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🛍️ Fake Review Detection</h2>
+    <p class="subtitle">Enter review details to detect fake or genuine feedback</p>
+
+    <form method="POST">
+
+        <!-- User ID -->
+        <label>User ID</label>
+        <input type="text" name="user_id" placeholder="Enter User ID" required>
+
+        <!-- Product ID -->
+        <label>Product ID</label>
+        <input type="text" name="product_id" placeholder="Enter Product ID" required>
+
+        <!-- Rating -->
+        <label>Rating (1 to 5)</label>
+        <input type="number" name="rating" min="1" max="5" placeholder="Enter rating" required>
+
+        <!-- Date -->
+        <label>Date of Review</label>
+        <input type="date" name="date" required>
+
+        <!-- Review -->
+        <label>Review</label>
+        <textarea name="review" placeholder="Write your review here..." required></textarea>
+
+        <!-- Button -->
+        <button type="submit">🔍 Analyze Review</button>
+
+    </form>
+
+    <!-- Result -->
+    <div class="result">
+        {% if prediction %}
+            {{ prediction }}
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
